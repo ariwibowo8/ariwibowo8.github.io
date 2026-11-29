@@ -14,13 +14,21 @@
     h1 { font-size:38px; margin:0; line-height:1.2; }
     section { padding:28px 0 4px; }
     h2 { font-size:22px; margin:0 0 12px; }
-    .banner { display:block; width:100%; max-width:240px; border-radius:12px; margin:0 0 10px; }
     .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
     .card h3 { margin:0 0 6px; font-size:18px; }
     .card p { margin:0 0 10px; font-size:15px; }
     .badges { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
     .badge { background:#1f6feb22; color:var(--accent); border:1px solid #1f6feb66; padding:1px 9px; border-radius:999px; font-size:12px; }
     .empty { border-style:dashed; color:var(--muted); text-align:center; font-size:14px; padding:22px 16px; }
+
+    .group { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    .cover { display:block; width:100%; height:auto; background:#0a0e14; }
+    .group-body { padding:16px; }
+    .group-body h2 { margin:0 0 4px; }
+    .group-desc { margin:0 0 10px; font-size:15px; color:var(--muted); }
+    .group .card { background:var(--bg); }
+    .group-foot { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; display:flex; align-items:center; gap:8px; }
+    .lang-dot { width:10px; height:10px; border-radius:50%; background:#3572A5; }
 
     .slides { display:flex; align-items:flex-start; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
     .slides::-webkit-scrollbar { display:none; }
@@ -70,24 +78,31 @@
 <main class="wrap">
 
   <section>
-    <img class="banner" src="IMG-7945.jpeg" alt="Python">
-    <h2>Python</h2>
-    <div class="slides" id="slides">
+    <div class="group">
+      <img class="cover" src="IMG_7945.jpeg" alt="Python">
+      <div class="group-body">
+        <h2>Python</h2>
+        <p class="group-desc">Latihan dan proyek Python: function, list, loop, kondisi, dan input pengguna.</p>
+        <div class="badges">
+          <span class="badge">python</span><span class="badge">function</span><span class="badge">list</span><span class="badge">while-loop</span><span class="badge">random</span><span class="badge">tabulate</span>
+        </div>
 
-      <!-- SLIDE 1: Sistem Pemesanan Makanan -->
-      <div class="slide">
-        <div class="card">
-          <h3>Sistem Pemesanan Makanan</h3>
-          <p>Program pemesanan makanan di terminal. Pengguna memilih jenis makanan (Italian atau Indian), melihat menu yang tersedia, lalu memesan menu dengan jumlah tertentu. Jika menu tidak ada, program memberi tahu bahwa menu tidak ditemukan.</p>
-          <div class="badges">
-            <span class="badge">Function</span><span class="badge">List</span><span class="badge">If / Elif / Else</span><span class="badge">Input</span>
-          </div>
-          <div class="actions">
-            <button class="tab" type="button" data-panel="kode">Lihat kode</button>
-            <button class="tab" type="button" data-panel="hasil">Lihat hasil</button>
-          </div>
+        <div class="slides" id="slides">
 
-          <div class="panel" data-name="kode">
+          <!-- SLIDE 1: Sistem Pemesanan Makanan -->
+          <div class="slide">
+            <div class="card">
+              <h3>Sistem Pemesanan Makanan</h3>
+              <p>Program pemesanan makanan di terminal. Pengguna memilih jenis makanan (Italian atau Indian), melihat menu yang tersedia, lalu memesan menu dengan jumlah tertentu. Jika menu tidak ada, program memberi tahu bahwa menu tidak ditemukan.</p>
+              <div class="badges">
+                <span class="badge">Function</span><span class="badge">List</span><span class="badge">If / Elif / Else</span><span class="badge">Input</span>
+              </div>
+              <div class="actions">
+                <button class="tab" type="button" data-panel="kode">Lihat kode</button>
+                <button class="tab" type="button" data-panel="hasil">Lihat hasil</button>
+              </div>
+
+              <div class="panel" data-name="kode">
 <pre>italian_food = [
   "Pasta Bolognase", 
   "Papperoni pizza",
@@ -141,43 +156,43 @@ amount_input = int(input("Enter the quantity you want to order: "))
 
 result = create_summary(name_input, amount_input, type_input)
 print(result)</pre>
-            <button class="copy" type="button">Copy kode</button>
-          </div>
+                <button class="copy" type="button">Copy kode</button>
+              </div>
 
-          <div class="panel" data-name="hasil">
-            <div class="demo">
-              <div class="row">
-                <select id="f-type" aria-label="Jenis makanan">
-                  <option value="Italian">Italian</option>
-                  <option value="Indian">Indian</option>
-                </select>
+              <div class="panel" data-name="hasil">
+                <div class="demo">
+                  <div class="row">
+                    <select id="f-type" aria-label="Jenis makanan">
+                      <option value="Italian">Italian</option>
+                      <option value="Indian">Indian</option>
+                    </select>
+                  </div>
+                  <div class="row" id="f-chips"></div>
+                  <div class="row">
+                    <input class="grow" id="f-name" type="text" placeholder="Nama menu, contoh: Lasagna" autocapitalize="off" autocomplete="off">
+                    <input class="qty" id="f-qty" type="number" min="1" value="1" aria-label="Jumlah">
+                    <button class="go" id="f-go" type="button">Pesan</button>
+                  </div>
+                  <div class="term" id="f-out"></div>
+                </div>
               </div>
-              <div class="row" id="f-chips"></div>
-              <div class="row">
-                <input class="grow" id="f-name" type="text" placeholder="Nama menu, contoh: Lasagna" autocapitalize="off" autocomplete="off">
-                <input class="qty" id="f-qty" type="number" min="1" value="1" aria-label="Jumlah">
-                <button class="go" id="f-go" type="button">Pesan</button>
-              </div>
-              <div class="term" id="f-out"></div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- SLIDE 2: To-Do List -->
-      <div class="slide">
-        <div class="card">
-          <h3>To-Do List Interaktif</h3>
-          <p>Program daftar tugas di terminal. Pengguna bisa menambah tugas, menghapus tugas terakhir, dan melihat daftar yang selalu diperbarui sampai memilih keluar.</p>
-          <div class="badges">
-            <span class="badge">List</span><span class="badge">While loop</span><span class="badge">If / Elif</span><span class="badge">Input</span>
-          </div>
-          <div class="actions">
-            <button class="tab" type="button" data-panel="kode">Lihat kode</button>
-            <button class="tab" type="button" data-panel="hasil">Lihat hasil</button>
-          </div>
+          <!-- SLIDE 2: To-Do List -->
+          <div class="slide">
+            <div class="card">
+              <h3>To-Do List Interaktif</h3>
+              <p>Program daftar tugas di terminal. Pengguna bisa menambah tugas, menghapus tugas terakhir, dan melihat daftar yang selalu diperbarui sampai memilih keluar.</p>
+              <div class="badges">
+                <span class="badge">List</span><span class="badge">While loop</span><span class="badge">If / Elif</span><span class="badge">Input</span>
+              </div>
+              <div class="actions">
+                <button class="tab" type="button" data-panel="kode">Lihat kode</button>
+                <button class="tab" type="button" data-panel="hasil">Lihat hasil</button>
+              </div>
 
-          <div class="panel" data-name="kode">
+              <div class="panel" data-name="kode">
 <pre>todo_list = []
 
 while True:
@@ -210,36 +225,36 @@ while True:
   elif choice == "3":
     print("Quitting")
     break</pre>
-            <button class="copy" type="button">Copy kode</button>
-          </div>
-
-          <div class="panel" data-name="hasil">
-            <div class="demo">
-              <div class="row">
-                <input class="grow" id="t-in" type="text" placeholder="Tulis tugas, contoh: Belajar SQL" autocomplete="off">
-                <button class="go" id="t-add" type="button">Tambah</button>
-                <button class="go alt" id="t-del" type="button">Hapus terakhir</button>
+                <button class="copy" type="button">Copy kode</button>
               </div>
-              <div class="term" id="t-out"></div>
+
+              <div class="panel" data-name="hasil">
+                <div class="demo">
+                  <div class="row">
+                    <input class="grow" id="t-in" type="text" placeholder="Tulis tugas, contoh: Belajar SQL" autocomplete="off">
+                    <button class="go" id="t-add" type="button">Tambah</button>
+                    <button class="go alt" id="t-del" type="button">Hapus terakhir</button>
+                  </div>
+                  <div class="term" id="t-out"></div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- SLIDE 3: Batu Gunting Kertas -->
-      <div class="slide">
-        <div class="card">
-          <h3>Batu Gunting Kertas</h3>
-          <p>Game melawan komputer dengan pilihan acak. Siapa yang lebih dulu menang 2 ronde jadi pemenangnya (best of three), lengkap dengan skor tiap ronde.</p>
-          <div class="badges">
-            <span class="badge">random</span><span class="badge">While loop</span><span class="badge">If / Elif</span><span class="badge">Validasi input</span>
-          </div>
-          <div class="actions">
-            <button class="tab" type="button" data-panel="kode">Lihat kode</button>
-            <button class="tab" type="button" data-panel="hasil">Lihat hasil</button>
-          </div>
+          <!-- SLIDE 3: Batu Gunting Kertas -->
+          <div class="slide">
+            <div class="card">
+              <h3>Batu Gunting Kertas</h3>
+              <p>Game melawan komputer dengan pilihan acak. Siapa yang lebih dulu menang 2 ronde jadi pemenangnya (best of three), lengkap dengan skor tiap ronde.</p>
+              <div class="badges">
+                <span class="badge">random</span><span class="badge">While loop</span><span class="badge">If / Elif</span><span class="badge">Validasi input</span>
+              </div>
+              <div class="actions">
+                <button class="tab" type="button" data-panel="kode">Lihat kode</button>
+                <button class="tab" type="button" data-panel="hasil">Lihat hasil</button>
+              </div>
 
-          <div class="panel" data-name="kode">
+              <div class="panel" data-name="kode">
 <pre>import random
 
 print("Let's play rock, paper, or scissors")
@@ -279,37 +294,37 @@ if player_wins &gt; computer_wins:
   print("Congratulations! You Won the best of three")
 else:
   print("Computer Won the best of three, Better luck next time")</pre>
-            <button class="copy" type="button">Copy kode</button>
-          </div>
-
-          <div class="panel" data-name="hasil">
-            <div class="demo">
-              <div class="row">
-                <button class="go pick" type="button" data-pick="rock">&#9994; Rock</button>
-                <button class="go pick" type="button" data-pick="paper">&#9995; Paper</button>
-                <button class="go pick" type="button" data-pick="scissors">&#9996;&#65039; Scissors</button>
-                <button class="go alt" id="r-reset" type="button">Main lagi</button>
+                <button class="copy" type="button">Copy kode</button>
               </div>
-              <div class="term" id="r-out"></div>
+
+              <div class="panel" data-name="hasil">
+                <div class="demo">
+                  <div class="row">
+                    <button class="go pick" type="button" data-pick="rock">&#9994; Rock</button>
+                    <button class="go pick" type="button" data-pick="paper">&#9995; Paper</button>
+                    <button class="go pick" type="button" data-pick="scissors">&#9996;&#65039; Scissors</button>
+                    <button class="go alt" id="r-reset" type="button">Main lagi</button>
+                  </div>
+                  <div class="term" id="r-out"></div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- SLIDE 4: Kalkulator Power Attack Senjata -->
-      <div class="slide">
-        <div class="card">
-          <h3>Kalkulator Power Attack Senjata</h3>
-          <p>Program menghitung kekuatan serangan (power attack) tiap senjata, yaitu damage dipangkatkan dua. Hasilnya ditampilkan dalam bentuk tabel rapi memakai library <code>tabulate</code>.</p>
-          <div class="badges">
-            <span class="badge">math</span><span class="badge">tabulate</span><span class="badge">List</span><span class="badge">For loop</span>
-          </div>
-          <div class="actions">
-            <button class="tab" type="button" data-panel="kode">Lihat kode</button>
-            <button class="tab" type="button" data-panel="hasil">Lihat hasil</button>
-          </div>
+          <!-- SLIDE 4: Kalkulator Power Attack Senjata -->
+          <div class="slide">
+            <div class="card">
+              <h3>Kalkulator Power Attack Senjata</h3>
+              <p>Program menghitung kekuatan serangan (power attack) tiap senjata, yaitu damage dipangkatkan dua. Hasilnya ditampilkan dalam bentuk tabel rapi memakai library <code>tabulate</code>.</p>
+              <div class="badges">
+                <span class="badge">math</span><span class="badge">tabulate</span><span class="badge">List</span><span class="badge">For loop</span>
+              </div>
+              <div class="actions">
+                <button class="tab" type="button" data-panel="kode">Lihat kode</button>
+                <button class="tab" type="button" data-panel="hasil">Lihat hasil</button>
+              </div>
 
-          <div class="panel" data-name="kode">
+              <div class="panel" data-name="kode">
 <pre>import math
 from tabulate import tabulate
 
@@ -333,28 +348,32 @@ headers= ["Weapon", "Damage", "Power Attack"]
 
 output = tabulate(results, headers) 
 print(output)</pre>
-            <button class="copy" type="button">Copy kode</button>
-          </div>
+                <button class="copy" type="button">Copy kode</button>
+              </div>
 
-          <div class="panel" data-name="hasil">
-            <div class="demo">
-              <div id="w-rows"></div>
-              <div class="term table" id="w-out"></div>
+              <div class="panel" data-name="hasil">
+                <div class="demo">
+                  <div id="w-rows"></div>
+                  <div class="term table" id="w-out"></div>
+                </div>
+              </div>
             </div>
           </div>
+
+          <!-- SLIDE 5: slot kosong, salin blok .slide di atas buat proyek berikutnya -->
+          <div class="slide">
+            <div class="card empty">Proyek Python berikutnya, segera hadir</div>
+          </div>
+
         </div>
-      </div>
+        <div class="nav">
+          <button class="arrow" id="prev" type="button" aria-label="Sebelumnya">&#8592;</button>
+          <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <button class="arrow" id="next" type="button" aria-label="Berikutnya">&#8594;</button>
+        </div>
 
-      <!-- SLIDE 5: slot kosong, salin blok .slide di atas buat proyek berikutnya -->
-      <div class="slide">
-        <div class="card empty">Proyek Python berikutnya, segera hadir</div>
+        <div class="group-foot"><span class="lang-dot"></span>Python &middot; 4 proyek</div>
       </div>
-
-    </div>
-    <div class="nav">
-      <button class="arrow" id="prev" type="button" aria-label="Sebelumnya">&#8592;</button>
-      <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-      <button class="arrow" id="next" type="button" aria-label="Berikutnya">&#8594;</button>
     </div>
   </section>
 
