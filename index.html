@@ -86,14 +86,82 @@
         <img class="logo" src="E1A061CD-EF4C-480A-B707-7B6DE156C0A1.jpeg" alt="Python">
         <h2>Python</h2>
       </div>
-      <p class="group-desc">Latihan dan proyek Python: function, list, loop, kondisi, dan input pengguna.</p>
+      <p class="group-desc">Latihan dan proyek Python: function, list, loop, kondisi, input pengguna, dan API.</p>
       <div class="badges">
-        <span class="badge">python</span><span class="badge">function</span><span class="badge">list</span><span class="badge">while-loop</span><span class="badge">random</span><span class="badge">tabulate</span>
+        <span class="badge">python</span><span class="badge">requests</span><span class="badge">function</span><span class="badge">list</span><span class="badge">while-loop</span><span class="badge">random</span><span class="badge">tabulate</span>
       </div>
 
       <div class="slides" id="slides">
 
-        <!-- SLIDE 1: Sistem Pemesanan Makanan -->
+        <!-- SLIDE 1: Mengambil Data dari API (SWAPI) -->
+        <div class="slide">
+          <div class="card">
+            <h3>Mengambil Data dari API (SWAPI)</h3>
+            <p>Program yang mengambil data dari API Star Wars (SWAPI) memakai library <code>requests</code>. Pengguna mengetik jenis data (misalnya <code>people</code> atau <code>planets</code>), lalu program mencetak nama tiap entitas. Kalau permintaan gagal, error ditangani dengan <code>try / except</code>.</p>
+            <div class="badges">
+              <span class="badge">requests</span><span class="badge">API</span><span class="badge">JSON</span><span class="badge">Function</span><span class="badge">try / except</span>
+            </div>
+            <div class="actions">
+              <button class="tab" type="button" data-panel="kode">Kode</button>
+              <button class="tab" type="button" data-panel="hasil">Hasil</button>
+              <button class="tab" type="button" data-panel="logika">Penjelasan logika</button>
+            </div>
+
+            <div class="panel" data-name="kode">
+<pre>import requests
+
+def fetch_data(option):
+  url = f"https://swapi.mimo.dev/api/{option}/"
+  data = []
+  try:
+    response = requests.get(url)
+    response.raise_for_status()
+
+    data = response.json()
+    print(f"Successfully fetched {len(data)} entities")
+  except requests.HTTPError as e:
+    print(f"Error fetching data: {e}")
+    return None
+
+  return data
+
+option = input("Enter an option (e.g., 'people' or 'planets'): ").strip().lower()
+data = fetch_data(option)
+
+if data:
+   for entity in data:
+      print(entity["name"])
+else:
+    print("Unable to download data")</pre>
+              <button class="copy" type="button">Copy kode</button>
+            </div>
+
+            <div class="panel" data-name="hasil">
+              <div class="demo">
+                <div class="row">
+                  <input class="grow" id="a-opt" type="text" value="people" placeholder="people atau planets" autocapitalize="off" autocomplete="off" aria-label="Jenis data">
+                  <button class="go" id="a-go" type="button">Jalankan</button>
+                </div>
+                <div class="term" id="a-out"></div>
+                <p class="group-desc" style="margin-top:8px;font-size:13px">Ini memanggil API aslinya langsung dari browser. Kalau gagal, yang tampil adalah pesan error, sama seperti di kodenya.</p>
+              </div>
+            </div>
+
+            <div class="panel" data-name="logika">
+              <ol class="logic">
+                <li><code>import requests</code> memanggil library yang dipakai untuk mengirim permintaan HTTP ke sebuah alamat web (API).</li>
+                <li>Fungsi <code>fetch_data(option)</code> menyusun alamat API dengan f-string, jadi bagian <code>{option}</code> diganti dengan kata yang diketik pengguna (misalnya <code>people</code> atau <code>planets</code>).</li>
+                <li>Di dalam blok <code>try</code>, <code>requests.get(url)</code> mengambil data dari alamat tersebut.</li>
+                <li><code>raise_for_status()</code> melempar error kalau server membalas dengan kode gagal, misalnya 404 saat alamatnya tidak ada. Kalau berhasil, <code>response.json()</code> mengubah balasan JSON menjadi data Python, lalu jumlah entitasnya dicetak dengan <code>len(data)</code>.</li>
+                <li>Kalau ada <code>HTTPError</code>, blok <code>except</code> mencetak pesan error dan mengembalikan <code>None</code>. Program tidak crash.</li>
+                <li>Di luar fungsi, input dirapikan dengan <code>.strip().lower()</code> supaya spasi dan huruf besar tidak jadi masalah.</li>
+                <li><code>if data:</code> mengecek apakah data berhasil diambil. Kalau iya, <code>for</code> loop mencetak <code>entity["name"]</code> untuk tiap entitas. Kalau tidak, program mencetak "Unable to download data".</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 2: Sistem Pemesanan Makanan -->
         <div class="slide">
           <div class="card">
             <h3>Sistem Pemesanan Makanan</h3>
@@ -195,7 +263,7 @@ print(result)</pre>
           </div>
         </div>
 
-        <!-- SLIDE 2: To-Do List -->
+        <!-- SLIDE 3: To-Do List -->
         <div class="slide">
           <div class="card">
             <h3>To-Do List Interaktif</h3>
@@ -269,7 +337,7 @@ while True:
           </div>
         </div>
 
-        <!-- SLIDE 3: Batu Gunting Kertas -->
+        <!-- SLIDE 4: Batu Gunting Kertas -->
         <div class="slide">
           <div class="card">
             <h3>Batu Gunting Kertas</h3>
@@ -351,7 +419,7 @@ else:
           </div>
         </div>
 
-        <!-- SLIDE 4: Kalkulator Power Attack Senjata -->
+        <!-- SLIDE 5: Kalkulator Power Attack Senjata -->
         <div class="slide">
           <div class="card">
             <h3>Kalkulator Power Attack Senjata</h3>
@@ -411,7 +479,7 @@ print(output)</pre>
           </div>
         </div>
 
-        <!-- SLIDE 5: Menggambar Kartu Remi -->
+        <!-- SLIDE 6: Menggambar Kartu Remi -->
         <div class="slide">
           <div class="card">
             <h3>Menggambar Kartu Remi</h3>
@@ -505,7 +573,7 @@ print("We are out of cards")</pre>
           </div>
         </div>
 
-        <!-- SLIDE 6: slot kosong, salin blok .slide di atas buat proyek berikutnya -->
+        <!-- SLIDE 7: slot kosong, salin blok .slide di atas buat proyek berikutnya -->
         <div class="slide">
           <div class="card empty">Proyek Python berikutnya, segera hadir</div>
         </div>
@@ -513,18 +581,18 @@ print("We are out of cards")</pre>
       </div>
       <div class="nav">
         <button class="arrow" id="prev" type="button" aria-label="Sebelumnya">&#8592;</button>
-        <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
         <button class="arrow" id="next" type="button" aria-label="Berikutnya">&#8594;</button>
       </div>
 
-      <div class="group-foot"><span class="lang-dot"></span>Python &middot; 5 proyek</div>
+      <div class="group-foot"><span class="lang-dot"></span>Python &middot; 6 proyek</div>
     </div>
   </section>
 
   <section>
     <div class="group">
       <div class="group-head">
-        <img class="logo" src="E1A061CD-EF4C-480A-B707-7B6DE156C0A1.jpeg" alt="SQL" loading="lazy">
+        <img class="logo" src="IMG_7955.jpeg" alt="SQL" loading="lazy">
         <h2>SQL</h2>
       </div>
       <!-- Isi proyek SQL di sini nanti -->
@@ -631,6 +699,48 @@ print("We are out of cards")</pre>
       });
     });
   });
+
+  /* ===== Demo 0: Mengambil Data dari API (SWAPI) ===== */
+  var aOut = document.getElementById("a-out");
+  var aOpt = document.getElementById("a-opt");
+  var aGo = document.getElementById("a-go");
+  var aPrompt = "Enter an option (e.g., 'people' or 'planets'): ";
+
+  function aStart() {
+    aOut.textContent = aPrompt + "_";
+  }
+  function aRun() {
+    var opt = aOpt.value.trim().toLowerCase();
+    var head = aPrompt + opt + "\n";
+    aGo.disabled = true;
+    aOut.textContent = head + "Loading...";
+    fetch("https://swapi.mimo.dev/api/" + encodeURIComponent(opt) + "/")
+      .then(function (r) {
+        if (!r.ok) { throw new Error(r.status + " " + (r.statusText || "")); }
+        return r.json();
+      })
+      .then(function (d) {
+        var list = Array.isArray(d) ? d : (d && Array.isArray(d.results) ? d.results : null);
+        if (!list) { throw new Error("Unexpected data format"); }
+        var t = head + "Successfully fetched " + list.length + " entities\n";
+        if (list.length === 0) {
+          t += "Unable to download data";
+        } else {
+          list.forEach(function (e) { t += e.name + "\n"; });
+        }
+        aOut.textContent = t;
+      })
+      .catch(function (err) {
+        aOut.textContent = head + "Error fetching data: " + err.message + "\nUnable to download data";
+      })
+      .then(function () {
+        aGo.disabled = false;
+        aOut.scrollTop = aOut.scrollHeight;
+      });
+  }
+  aGo.addEventListener("click", aRun);
+  aOpt.addEventListener("keydown", function (e) { if (e.key === "Enter") { aRun(); } });
+  aStart();
 
   /* ===== Demo 1: Sistem Pemesanan Makanan ===== */
   var FOOD = {
