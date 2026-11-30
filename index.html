@@ -65,6 +65,26 @@
     .wrow input { width:110px; }
     .term.table { white-space:pre; overflow-x:auto; word-break:normal; }
 
+    /* ===== Kartu proyek dengan modal (EDA Amazon) ===== */
+    .mbtn { background:transparent; color:var(--accent); border:1px solid var(--accent); border-radius:8px; padding:6px 12px; font-weight:600; font-size:13px; cursor:pointer; }
+    .mbtn:hover, .mbtn:focus-visible { background:var(--accent); color:#04122b; }
+
+    #modal { position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(1,4,9,.78); }
+    #modal.open { display:flex; }
+    .modal-box { width:100%; max-width:640px; max-height:88vh; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    .modal-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border-bottom:1px solid var(--line); }
+    .modal-head h4 { margin:0; font-size:16px; }
+    .modal-close { background:var(--accent); color:#04122b; border:none; border-radius:8px; padding:6px 12px; font-weight:600; font-size:13px; cursor:pointer; flex:0 0 auto; }
+    .modal-body { padding:14px; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+    .modal-body p { margin:0 0 10px; font-size:15px; }
+    .modal-body code { background:#0a0e14; border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:12.5px; font-family:ui-monospace,Menlo,Consolas,monospace; }
+    .nb-link { display:inline-block; background:var(--accent); color:#04122b; text-decoration:none; font-weight:600; font-size:14px; border-radius:8px; padding:8px 14px; }
+
+    .eda-fig { margin:0 0 18px; }
+    .eda-img { display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line); background:#fff; }
+    .eda-fig figcaption { margin-top:6px; font-size:14px; color:var(--muted); }
+    .modal-hint { margin:0 0 12px; font-size:13px; color:var(--muted); }
+
     footer { margin-top:36px; padding:22px 0 36px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; text-align:center; }
     @media (max-width:480px){ h1{font-size:32px;} header{padding:40px 0 24px;} }
   </style>
@@ -86,10 +106,7 @@
         <img class="logo" src="E1A061CD-EF4C-480A-B707-7B6DE156C0A1.jpeg" alt="Python">
         <h2>Python</h2>
       </div>
-      <p class="group-desc">Latihan dan proyek Python: function, list, loop, kondisi, input pengguna, dan API.</p>
-      <div class="badges">
-        <span class="badge">python</span><span class="badge">requests</span><span class="badge">function</span><span class="badge">list</span><span class="badge">while-loop</span><span class="badge">random</span><span class="badge">tabulate</span>
-      </div>
+      <p class="group-desc">Proyek Python: function, list, loop, kondisi, input pengguna, dan API.</p>
 
       <div class="slides" id="slides">
 
@@ -573,7 +590,51 @@ print("We are out of cards")</pre>
           </div>
         </div>
 
-        <!-- SLIDE 7: slot kosong, salin blok .slide di atas buat proyek berikutnya -->
+        <!-- SLIDE 7: Eksplorasi Data Penjualan Amazon (EDA) -->
+        <div class="slide">
+          <div class="card">
+            <h3>Eksplorasi Data Penjualan Amazon (EDA)</h3>
+            <p>Analisis dataset produk Amazon menggunakan Python (Pandas, Matplotlib, Seaborn). Meliputi pembersihan data, analisis rating, dan strategi diskon per kategori.</p>
+            <div class="badges">
+              <span class="badge">pandas</span><span class="badge">seaborn</span><span class="badge">matplotlib</span><span class="badge">EDA</span><span class="badge">data-cleaning</span>
+            </div>
+            <div class="actions">
+              <button class="mbtn" type="button" data-modal="tpl-eda-kode" data-label="Kode">Kode</button>
+              <button class="mbtn" type="button" data-modal="tpl-eda-hasil" data-label="Hasil">Hasil</button>
+              <button class="mbtn" type="button" data-modal="tpl-eda-logika" data-label="Penjelasan Logika">Penjelasan Logika</button>
+            </div>
+
+            <!-- Isi modal: Kode -->
+            <template id="tpl-eda-kode">
+              <p>Seluruh kode analisis ada di notebook GitHub:</p>
+              <a class="nb-link" href="https://github.com/ariwibowo8/ariwibowo8.github.io/blob/main/Amazon_Eda.ipynb" target="_blank" rel="noopener">Buka Notebook (.ipynb)</a>
+            </template>
+
+            <!-- Isi modal: Hasil -->
+            <template id="tpl-eda-hasil">
+              <p class="modal-hint">Ketuk gambar untuk membukanya dalam ukuran penuh.</p>
+              <figure class="eda-fig">
+                <a href="IMG_8110.png" target="_blank" rel="noopener"><img class="eda-img" src="IMG_8110.png" alt="Distribusi rating produk Amazon" loading="lazy"></a>
+                <figcaption>Mayoritas produk memiliki rating sangat baik (di atas 4.0).</figcaption>
+              </figure>
+              <figure class="eda-fig">
+                <a href="IMG_8111.png" target="_blank" rel="noopener"><img class="eda-img" src="IMG_8111.png" alt="Korelasi harga asli dan harga diskon" loading="lazy"></a>
+                <figcaption>Korelasi positif antara harga asli dan harga diskon.</figcaption>
+              </figure>
+              <figure class="eda-fig">
+                <a href="IMG_8112.png" target="_blank" rel="noopener"><img class="eda-img" src="IMG_8112.png" alt="5 kategori terbanyak di Amazon" loading="lazy"></a>
+                <figcaption>5 Kategori Terbanyak Di Amazon</figcaption>
+              </figure>
+            </template>
+
+            <!-- Isi modal: Penjelasan Logika -->
+            <template id="tpl-eda-logika">
+              <p>Data asli memiliki format teks pada kolom harga (₹) dan diskon (%). Saya menggunakan Pandas (<code>.str.replace</code>) untuk membersihkan simbol tersebut dan mengubah tipenya menjadi <code>float64</code> (angka) agar dapat divisualisasikan dengan Seaborn dan Matplotlib.</p>
+            </template>
+          </div>
+        </div>
+
+        <!-- SLIDE 8: slot kosong, salin blok .slide di atas buat proyek berikutnya -->
         <div class="slide">
           <div class="card empty">Proyek Python berikutnya, segera hadir</div>
         </div>
@@ -581,11 +642,11 @@ print("We are out of cards")</pre>
       </div>
       <div class="nav">
         <button class="arrow" id="prev" type="button" aria-label="Sebelumnya">&#8592;</button>
-        <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
         <button class="arrow" id="next" type="button" aria-label="Berikutnya">&#8594;</button>
       </div>
 
-      <div class="group-foot"><span class="lang-dot"></span>Python &middot; 6 proyek</div>
+      <div class="group-foot"><span class="lang-dot"></span>Python &middot; 7 proyek</div>
     </div>
   </section>
 
@@ -968,6 +1029,57 @@ print("We are out of cards")</pre>
   kQty.addEventListener("keydown", function (e) { if (e.key === "Enter") { kDraw(); } });
   document.getElementById("k-reset").addEventListener("click", kStart);
   kStart();
+
+  /* ===== Modal proyek (dipakai tombol dengan atribut data-modal) ===== */
+  (function () {
+    var modal = document.createElement("div");
+    modal.id = "modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "modal-title");
+    modal.innerHTML =
+      '<div class="modal-box">' +
+        '<div class="modal-head">' +
+          '<h4 id="modal-title"></h4>' +
+          '<button type="button" class="modal-close" aria-label="Tutup">Tutup \u2715</button>' +
+        '</div>' +
+        '<div class="modal-body" id="modal-body"></div>' +
+      '</div>';
+    document.body.appendChild(modal);
+
+    var titleEl = document.getElementById("modal-title");
+    var bodyEl = document.getElementById("modal-body");
+    var closeBtn = modal.querySelector(".modal-close");
+    var lastBtn = null;
+
+    function openModal(btn) {
+      var tpl = document.getElementById(btn.getAttribute("data-modal"));
+      if (!tpl) { return; }
+      bodyEl.innerHTML = "";
+      bodyEl.appendChild(tpl.content.cloneNode(true));
+      titleEl.textContent = btn.getAttribute("data-label") || btn.textContent;
+      bodyEl.scrollTop = 0;
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      lastBtn = btn;
+      closeBtn.focus();
+    }
+    function closeModal() {
+      modal.classList.remove("open");
+      bodyEl.innerHTML = "";
+      document.body.style.overflow = "";
+      if (lastBtn) { lastBtn.focus(); }
+    }
+
+    document.querySelectorAll("[data-modal]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openModal(btn); });
+    });
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (e) { if (e.target === modal) { closeModal(); } });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.classList.contains("open")) { closeModal(); }
+    });
+  })();
 </script>
 
 </body>
