@@ -139,11 +139,11 @@ else:
             <div class="panel" data-name="hasil">
               <div class="demo">
                 <div class="row">
-                  <input class="grow" id="a-opt" type="text" value="people" placeholder="people atau planets" autocapitalize="off" autocomplete="off" aria-label="Jenis data">
-                  <button class="go" id="a-go" type="button">Jalankan</button>
+                  <button class="go apick" type="button" data-opt="people">people</button>
+                  <button class="go alt apick" type="button" data-opt="planets">planets</button>
                 </div>
                 <div class="term" id="a-out"></div>
-                <p class="group-desc" style="margin-top:8px;font-size:13px">Ini memanggil API aslinya langsung dari browser. Kalau gagal, yang tampil adalah pesan error, sama seperti di kodenya.</p>
+                <p class="group-desc" style="margin-top:8px;font-size:13px">Output asli dari menjalankan kode di tab Kode. Pilih people atau planets, lalu geser ke bawah untuk melihat semua nama.</p>
               </div>
             </div>
 
@@ -700,47 +700,47 @@ print("We are out of cards")</pre>
     });
   });
 
-  /* ===== Demo 0: Mengambil Data dari API (SWAPI) ===== */
+  /* ===== Demo 0: Mengambil Data dari API (SWAPI) - output asli ===== */
+  var API_DATA = {
+    people: [
+      "Luke Skywalker", "C-3PO", "R2-D2", "Darth Vader", "Leia Organa", "Owen Lars", "Beru Whitesun lars", "R5-D4",
+      "Biggs Darklighter", "Obi-Wan Kenobi", "Anakin Skywalker", "Wilhuff Tarkin", "Chewbacca", "Han Solo", "Greedo",
+      "Jabba Desilijic Tiure", "Wedge Antilles", "Jek Tono Porkins", "Yoda", "Palpatine", "Boba Fett", "IG-88", "Bossk",
+      "Lando Calrissian", "Lobot", "Ackbar", "Mon Mothma", "Arvel Crynyd", "Wicket Systri Warrick", "Nien Nunb",
+      "Qui-Gon Jinn", "Nute Gunray", "Finis Valorum", "Padm\u00e9 Amidala", "Jar Jar Binks", "Roos Tarpals", "Rugor Nass",
+      "Ric Oli\u00e9", "Watto", "Sebulba", "Quarsh Panaka", "Shmi Skywalker", "Darth Maul", "Bib Fortuna", "Ayla Secura",
+      "Ratts Tyerel", "Dud Bolt", "Gasgano", "Ben Quadinaros", "Mace Windu", "Ki-Adi-Mundi", "Kit Fisto", "Eeth Koth",
+      "Adi Gallia", "Saesee Tiin", "Yarael Poof", "Plo Koon", "Mas Amedda", "Gregar Typho", "Cord\u00e9", "Cliegg Lars",
+      "Poggle the Lesser", "Luminara Unduli", "Barriss Offee", "Dorm\u00e9", "Dooku", "Bail Prestor Organa", "Jango Fett",
+      "Zam Wesell", "Dexter Jettster", "Lama Su", "Taun We", "Jocasta Nu", "R4-P17", "Wat Tambor", "San Hill", "Shaak Ti",
+      "Grievous", "Tarfful", "Raymus Antilles", "Sly Moore", "Tion Medon"
+    ],
+    planets: [
+      "Tatooine", "Alderaan", "Yavin IV", "Hoth", "Dagobah", "Bespin", "Endor", "Naboo", "Coruscant", "Kamino",
+      "Geonosis", "Utapau", "Mustafar", "Kashyyyk", "Polis Massa", "Mygeeto", "Felucia", "Cato Neimoidia", "Saleucami",
+      "Stewjon", "Eriadu", "Corellia", "Rodia", "Nal Hutta", "Dantooine", "Bestine IV", "Ord Mantell", "unknown",
+      "Trandosha", "Socorro", "Mon Cala", "Chandrila", "Sullust", "Toydaria", "Malastare", "Dathomir", "Ryloth",
+      "Aleen Minor", "Vulpter", "Troiken", "Tund", "Haruun Kal", "Cerea", "Glee Anselm", "Iridonia", "Tholoth",
+      "Iktotch", "Quermia", "Dorin", "Champala", "Mirial", "Serenno", "Concord Dawn", "Zolan", "Ojom", "Skako",
+      "Muunilinst", "Shili", "Kalee", "Umbara"
+    ]
+  };
   var aOut = document.getElementById("a-out");
-  var aOpt = document.getElementById("a-opt");
-  var aGo = document.getElementById("a-go");
-  var aPrompt = "Enter an option (e.g., 'people' or 'planets'): ";
+  var aBtns = document.querySelectorAll(".apick");
 
-  function aStart() {
-    aOut.textContent = aPrompt + "_";
+  function aShow(opt) {
+    var list = API_DATA[opt];
+    aOut.textContent = "Enter an option (e.g., 'people' or 'planets'): " + opt + "\n" +
+      "Successfully fetched " + list.length + " entities\n\n" + list.join("\n");
+    aOut.scrollTop = 0;
+    aBtns.forEach(function (b) {
+      b.classList.toggle("alt", b.getAttribute("data-opt") !== opt);
+    });
   }
-  function aRun() {
-    var opt = aOpt.value.trim().toLowerCase();
-    var head = aPrompt + opt + "\n";
-    aGo.disabled = true;
-    aOut.textContent = head + "Loading...";
-    fetch("https://swapi.mimo.dev/api/" + encodeURIComponent(opt) + "/")
-      .then(function (r) {
-        if (!r.ok) { throw new Error(r.status + " " + (r.statusText || "")); }
-        return r.json();
-      })
-      .then(function (d) {
-        var list = Array.isArray(d) ? d : (d && Array.isArray(d.results) ? d.results : null);
-        if (!list) { throw new Error("Unexpected data format"); }
-        var t = head + "Successfully fetched " + list.length + " entities\n";
-        if (list.length === 0) {
-          t += "Unable to download data";
-        } else {
-          list.forEach(function (e) { t += e.name + "\n"; });
-        }
-        aOut.textContent = t;
-      })
-      .catch(function (err) {
-        aOut.textContent = head + "Error fetching data: " + err.message + "\nUnable to download data";
-      })
-      .then(function () {
-        aGo.disabled = false;
-        aOut.scrollTop = aOut.scrollHeight;
-      });
-  }
-  aGo.addEventListener("click", aRun);
-  aOpt.addEventListener("keydown", function (e) { if (e.key === "Enter") { aRun(); } });
-  aStart();
+  aBtns.forEach(function (b) {
+    b.addEventListener("click", function () { aShow(b.getAttribute("data-opt")); });
+  });
+  aShow("people");
 
   /* ===== Demo 1: Sistem Pemesanan Makanan ===== */
   var FOOD = {
