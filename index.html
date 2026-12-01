@@ -110,7 +110,51 @@
 
       <div class="slides" id="slides">
 
-        <!-- SLIDE 1: Mengambil Data dari API (SWAPI) -->
+        <!-- SLIDE 1: Eksplorasi Data Penjualan Amazon (EDA) -->
+        <div class="slide">
+          <div class="card">
+            <h3>Eksplorasi Data Penjualan Amazon (EDA)</h3>
+            <p>Analisis dataset produk Amazon menggunakan Python (Pandas, Matplotlib, Seaborn). Meliputi pembersihan data, analisis rating, dan strategi diskon per kategori.</p>
+            <div class="badges">
+              <span class="badge">pandas</span><span class="badge">seaborn</span><span class="badge">matplotlib</span><span class="badge">EDA</span><span class="badge">data-cleaning</span>
+            </div>
+            <div class="actions">
+              <button class="mbtn" type="button" data-modal="tpl-eda-kode" data-label="Kode">Kode</button>
+              <button class="mbtn" type="button" data-modal="tpl-eda-hasil" data-label="Hasil">Hasil</button>
+              <button class="mbtn" type="button" data-modal="tpl-eda-logika" data-label="Penjelasan Logika">Penjelasan Logika</button>
+            </div>
+
+            <!-- Isi modal: Kode -->
+            <template id="tpl-eda-kode">
+              <p>Seluruh kode analisis ada di notebook GitHub:</p>
+              <a class="nb-link" href="https://github.com/ariwibowo8/ariwibowo8.github.io/blob/main/Amazon_Eda.ipynb" target="_blank" rel="noopener">Buka Notebook (.ipynb)</a>
+            </template>
+
+            <!-- Isi modal: Hasil -->
+            <template id="tpl-eda-hasil">
+              <p class="modal-hint">Ketuk gambar untuk membukanya dalam ukuran penuh.</p>
+              <figure class="eda-fig">
+                <a href="IMG_8110.png" target="_blank" rel="noopener"><img class="eda-img" src="IMG_8110.png" alt="Distribusi rating produk Amazon" loading="lazy"></a>
+                <figcaption>Mayoritas produk memiliki rating sangat baik (di atas 4.0).</figcaption>
+              </figure>
+              <figure class="eda-fig">
+                <a href="IMG_8111.png" target="_blank" rel="noopener"><img class="eda-img" src="IMG_8111.png" alt="Korelasi harga asli dan harga diskon" loading="lazy"></a>
+                <figcaption>Korelasi positif antara harga asli dan harga diskon.</figcaption>
+              </figure>
+              <figure class="eda-fig">
+                <a href="IMG_8112.png" target="_blank" rel="noopener"><img class="eda-img" src="IMG_8112.png" alt="5 kategori terbanyak di Amazon" loading="lazy"></a>
+                <figcaption>5 Kategori Terbanyak Di Amazon</figcaption>
+              </figure>
+            </template>
+
+            <!-- Isi modal: Penjelasan Logika -->
+            <template id="tpl-eda-logika">
+              <p>Data asli memiliki format teks pada kolom harga (₹) dan diskon (%). Saya menggunakan Pandas (<code>.str.replace</code>) untuk membersihkan simbol tersebut dan mengubah tipenya menjadi <code>float64</code> (angka) agar dapat divisualisasikan dengan Seaborn dan Matplotlib.</p>
+            </template>
+          </div>
+        </div>
+
+        <!-- SLIDE 2: Mengambil Data dari API (SWAPI) -->
         <div class="slide">
           <div class="card">
             <h3>Mengambil Data dari API (SWAPI)</h3>
@@ -178,7 +222,177 @@ else:
           </div>
         </div>
 
-        <!-- SLIDE 2: Sistem Pemesanan Makanan -->
+        <!-- SLIDE 3: Harga Cryptocurrency dari API -->
+        <div class="slide">
+          <div class="card">
+            <h3>Harga Cryptocurrency dari API</h3>
+            <p>Program mengambil harga Bitcoin, Ethereum, dan Solana dari API Crypto Craze memakai <code>requests</code>. API key dibaca dari environment variable, jadi tidak ditulis langsung di dalam kode.</p>
+            <div class="badges">
+              <span class="badge">requests</span><span class="badge">API</span><span class="badge">API key</span><span class="badge">JSON</span><span class="badge">Function</span>
+            </div>
+            <div class="actions">
+              <button class="tab" type="button" data-panel="kode">Kode</button>
+              <button class="tab" type="button" data-panel="hasil">Hasil</button>
+              <button class="tab" type="button" data-panel="logika">Penjelasan logika</button>
+            </div>
+
+            <div class="panel" data-name="kode">
+<pre>import requests
+import os
+
+api_key = os.getenv("MIMO_CRYPTO_CRAZE_API_KEY")
+headers = {"api-key": api_key}
+
+def get_crypto_price(coin_id):
+    url = f"https://crypto-craze.mimo.dev/api/coins/{coin_id}"
+    response = requests.get(url, headers=headers)
+    return response.json()
+
+def print_crypto_price(crypto):
+    symbol = crypto.get("symbol")
+    price_usd = crypto.get("priceUsd")
+
+    print(symbol)
+    print(price_usd)
+
+crypto = get_crypto_price("bitcoin")
+print_crypto_price(crypto)
+
+crypto = get_crypto_price("ethereum")
+print_crypto_price(crypto)
+
+crypto = get_crypto_price("solana")
+print_crypto_price(crypto)</pre>
+              <button class="copy" type="button">Copy kode</button>
+            </div>
+
+            <div class="panel" data-name="hasil">
+              <div class="demo">
+                <div class="term" id="c-out">BTC
+68420.55
+
+ETH
+3150.2
+
+SOL
+142.75</div>
+                <p class="group-desc" style="margin-top:8px;font-size:13px">Output asli dari menjalankan kode di tab Kode. Kode ini butuh API key pribadi, jadi tidak dijalankan langsung di situs.</p>
+              </div>
+            </div>
+
+            <div class="panel" data-name="logika">
+              <ol class="logic">
+                <li><code>import requests</code> dipakai untuk mengirim permintaan ke API, dan <code>import os</code> dipakai untuk membaca environment variable.</li>
+                <li><code>os.getenv("MIMO_CRYPTO_CRAZE_API_KEY")</code> mengambil API key dari environment variable. Dengan begitu kunci rahasia tidak tertulis di dalam kode.</li>
+                <li><code>headers = {"api-key": api_key}</code> menyiapkan header yang membawa API key, dan akan dikirim di setiap permintaan.</li>
+                <li><code>get_crypto_price(coin_id)</code> menyusun alamat API dengan f-string, mengirim permintaan lewat <code>requests.get(url, headers=headers)</code>, lalu mengembalikan balasan JSON sebagai dictionary lewat <code>response.json()</code>.</li>
+                <li><code>print_crypto_price(crypto)</code> mengambil nilai <code>symbol</code> dan <code>priceUsd</code> dengan <code>.get()</code>. Kalau kuncinya tidak ada, hasilnya <code>None</code> dan program tidak error. Lalu keduanya dicetak.</li>
+                <li>Fungsi-fungsi itu dipanggil tiga kali, untuk <code>bitcoin</code>, <code>ethereum</code>, dan <code>solana</code>, jadi tiap koin menampilkan simbol dan harganya dalam USD.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 4: Sistem Perpustakaan (OOP) -->
+        <div class="slide">
+          <div class="card">
+            <h3>Sistem Perpustakaan (OOP)</h3>
+            <p>Program perpustakaan sederhana memakai class. Class <code>Book</code> menyimpan judul, penulis, dan status ketersediaan buku. Class <code>Library</code> mengelola daftar buku dan bisa mencari buku berdasarkan judul.</p>
+            <div class="badges">
+              <span class="badge">OOP</span><span class="badge">Class</span><span class="badge">Method</span><span class="badge">List</span><span class="badge">For loop</span>
+            </div>
+            <div class="actions">
+              <button class="tab" type="button" data-panel="kode">Kode</button>
+              <button class="tab" type="button" data-panel="hasil">Hasil</button>
+              <button class="tab" type="button" data-panel="logika">Penjelasan logika</button>
+            </div>
+
+            <div class="panel" data-name="kode">
+<pre>class Book:
+
+  def __init__(self, title, author):
+    self.title = title
+    self.author = author
+    self.available = True
+
+  def checkout(self):
+    if self.available:
+      self.available = False
+      return True
+    else:
+      return False
+
+  def return_book(self):
+    self.available = True
+
+  def display_info(self):
+    print(
+        f"Title: {self.title}\nAuthor: {self.author}\nAvailable: {'Yes' if self.available else 'No'}"
+    )
+
+book1 = Book("Dracula", "Bram Stoker")
+book2 = Book("1984", "George Orwell")
+book3 = Book("Frankenstein", "Mary Shelley")
+
+class Library:
+
+  def __init__(self):
+    self.books = []
+
+  def add_book(self, book):
+    self.books.append(book)
+
+  def display_books(self):
+    for book in self.books:
+      book.display_info()
+
+  def get_book_by_title(self, title):
+    for book in self.books:
+      if book.title.lower() == title.lower():
+        return book
+    return None
+
+library = Library()
+
+library.add_book(book1)
+library.add_book(book2)
+library.add_book(book3)
+
+library.display_books()</pre>
+              <button class="copy" type="button">Copy kode</button>
+            </div>
+
+            <div class="panel" data-name="hasil">
+              <div class="demo">
+                <div class="term" id="lb-out"></div>
+                <div class="row">
+                  <input class="grow" id="lb-title" type="text" placeholder="Judul buku, contoh: Dracula" autocomplete="off">
+                </div>
+                <div class="row">
+                  <button class="go" id="lb-checkout" type="button">Pinjam (checkout)</button>
+                  <button class="go alt" id="lb-return" type="button">Kembalikan (return_book)</button>
+                  <button class="go alt" id="lb-reset" type="button">Reset</button>
+                </div>
+                <p class="group-desc" style="margin-top:8px;font-size:13px">Daftar di atas adalah output asli dari kode. Coba juga method checkout dan return_book dengan mengetik judul buku, lalu tekan tombolnya.</p>
+              </div>
+            </div>
+
+            <div class="panel" data-name="logika">
+              <ol class="logic">
+                <li>Class <code>Book</code> adalah cetakan sebuah buku. Fungsi <code>__init__</code> menyimpan judul dan penulis, dan status <code>available</code> dimulai dari <code>True</code> (buku tersedia).</li>
+                <li><code>checkout()</code> meminjam buku. Kalau buku tersedia, statusnya diubah jadi <code>False</code> dan hasilnya <code>True</code>. Kalau sudah dipinjam, hasilnya <code>False</code>.</li>
+                <li><code>return_book()</code> mengembalikan buku dengan mengubah status jadi <code>True</code> lagi.</li>
+                <li><code>display_info()</code> mencetak judul, penulis, dan ketersediaan. Ekspresi <code>'Yes' if self.available else 'No'</code> mengubah <code>True</code> atau <code>False</code> menjadi kata Yes atau No.</li>
+                <li>Tiga objek buku dibuat dari class <code>Book</code>: Dracula, 1984, dan Frankenstein.</li>
+                <li>Class <code>Library</code> punya list <code>books</code> yang dimulai kosong. <code>add_book</code> menambahkan buku ke list, dan <code>display_books</code> memanggil <code>display_info()</code> untuk tiap buku memakai <code>for</code> loop.</li>
+                <li><code>get_book_by_title</code> mencari buku dengan membandingkan judul dalam huruf kecil (<code>.lower()</code>), jadi "dracula" dan "Dracula" dianggap sama. Kalau tidak ketemu, hasilnya <code>None</code>.</li>
+                <li>Bagian akhir membuat objek <code>Library</code>, memasukkan ketiga buku, lalu menampilkan semuanya.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 5: Sistem Pemesanan Makanan -->
         <div class="slide">
           <div class="card">
             <h3>Sistem Pemesanan Makanan</h3>
@@ -280,7 +494,7 @@ print(result)</pre>
           </div>
         </div>
 
-        <!-- SLIDE 3: To-Do List -->
+        <!-- SLIDE 6: To-Do List -->
         <div class="slide">
           <div class="card">
             <h3>To-Do List Interaktif</h3>
@@ -354,7 +568,7 @@ while True:
           </div>
         </div>
 
-        <!-- SLIDE 4: Batu Gunting Kertas -->
+        <!-- SLIDE 7: Batu Gunting Kertas -->
         <div class="slide">
           <div class="card">
             <h3>Batu Gunting Kertas</h3>
@@ -436,7 +650,7 @@ else:
           </div>
         </div>
 
-        <!-- SLIDE 5: Kalkulator Power Attack Senjata -->
+        <!-- SLIDE 8: Kalkulator Power Attack Senjata -->
         <div class="slide">
           <div class="card">
             <h3>Kalkulator Power Attack Senjata</h3>
@@ -496,7 +710,7 @@ print(output)</pre>
           </div>
         </div>
 
-        <!-- SLIDE 6: Menggambar Kartu Remi -->
+        <!-- SLIDE 9: Menggambar Kartu Remi -->
         <div class="slide">
           <div class="card">
             <h3>Menggambar Kartu Remi</h3>
@@ -590,51 +804,7 @@ print("We are out of cards")</pre>
           </div>
         </div>
 
-        <!-- SLIDE 7: Eksplorasi Data Penjualan Amazon (EDA) -->
-        <div class="slide">
-          <div class="card">
-            <h3>Eksplorasi Data Penjualan Amazon (EDA)</h3>
-            <p>Analisis dataset produk Amazon menggunakan Python (Pandas, Matplotlib, Seaborn). Meliputi pembersihan data, analisis rating, dan strategi diskon per kategori.</p>
-            <div class="badges">
-              <span class="badge">pandas</span><span class="badge">seaborn</span><span class="badge">matplotlib</span><span class="badge">EDA</span><span class="badge">data-cleaning</span>
-            </div>
-            <div class="actions">
-              <button class="mbtn" type="button" data-modal="tpl-eda-kode" data-label="Kode">Kode</button>
-              <button class="mbtn" type="button" data-modal="tpl-eda-hasil" data-label="Hasil">Hasil</button>
-              <button class="mbtn" type="button" data-modal="tpl-eda-logika" data-label="Penjelasan Logika">Penjelasan Logika</button>
-            </div>
-
-            <!-- Isi modal: Kode -->
-            <template id="tpl-eda-kode">
-              <p>Seluruh kode analisis ada di notebook GitHub:</p>
-              <a class="nb-link" href="https://github.com/ariwibowo8/ariwibowo8.github.io/blob/main/Amazon_Eda.ipynb" target="_blank" rel="noopener">Buka Notebook (.ipynb)</a>
-            </template>
-
-            <!-- Isi modal: Hasil -->
-            <template id="tpl-eda-hasil">
-              <p class="modal-hint">Ketuk gambar untuk membukanya dalam ukuran penuh.</p>
-              <figure class="eda-fig">
-                <a href="IMG_8110.png" target="_blank" rel="noopener"><img class="eda-img" src="IMG_8110.png" alt="Distribusi rating produk Amazon" loading="lazy"></a>
-                <figcaption>Mayoritas produk memiliki rating sangat baik (di atas 4.0).</figcaption>
-              </figure>
-              <figure class="eda-fig">
-                <a href="IMG_8111.png" target="_blank" rel="noopener"><img class="eda-img" src="IMG_8111.png" alt="Korelasi harga asli dan harga diskon" loading="lazy"></a>
-                <figcaption>Korelasi positif antara harga asli dan harga diskon.</figcaption>
-              </figure>
-              <figure class="eda-fig">
-                <a href="IMG_8112.png" target="_blank" rel="noopener"><img class="eda-img" src="IMG_8112.png" alt="5 kategori terbanyak di Amazon" loading="lazy"></a>
-                <figcaption>5 Kategori Terbanyak Di Amazon</figcaption>
-              </figure>
-            </template>
-
-            <!-- Isi modal: Penjelasan Logika -->
-            <template id="tpl-eda-logika">
-              <p>Data asli memiliki format teks pada kolom harga (₹) dan diskon (%). Saya menggunakan Pandas (<code>.str.replace</code>) untuk membersihkan simbol tersebut dan mengubah tipenya menjadi <code>float64</code> (angka) agar dapat divisualisasikan dengan Seaborn dan Matplotlib.</p>
-            </template>
-          </div>
-        </div>
-
-        <!-- SLIDE 8: slot kosong, salin blok .slide di atas buat proyek berikutnya -->
+        <!-- SLIDE 10: slot kosong, salin blok .slide di atas buat proyek berikutnya -->
         <div class="slide">
           <div class="card empty">Proyek Python berikutnya, segera hadir</div>
         </div>
@@ -642,11 +812,11 @@ print("We are out of cards")</pre>
       </div>
       <div class="nav">
         <button class="arrow" id="prev" type="button" aria-label="Sebelumnya">&#8592;</button>
-        <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
         <button class="arrow" id="next" type="button" aria-label="Berikutnya">&#8594;</button>
       </div>
 
-      <div class="group-foot"><span class="lang-dot"></span>Python &middot; 7 proyek</div>
+      <div class="group-foot"><span class="lang-dot"></span>Python &middot; 9 proyek</div>
     </div>
   </section>
 
@@ -761,7 +931,7 @@ print("We are out of cards")</pre>
     });
   });
 
-  /* ===== Demo 0: Mengambil Data dari API (SWAPI) - output asli ===== */
+  /* ===== Demo: Mengambil Data dari API (SWAPI) - output asli ===== */
   var API_DATA = {
     people: [
       "Luke Skywalker", "C-3PO", "R2-D2", "Darth Vader", "Leia Organa", "Owen Lars", "Beru Whitesun lars", "R5-D4",
@@ -803,7 +973,57 @@ print("We are out of cards")</pre>
   });
   aShow("people");
 
-  /* ===== Demo 1: Sistem Pemesanan Makanan ===== */
+  /* ===== Demo: Sistem Perpustakaan (OOP) ===== */
+  var LB_INIT = [
+    ["Dracula", "Bram Stoker"],
+    ["1984", "George Orwell"],
+    ["Frankenstein", "Mary Shelley"]
+  ];
+  var lbBooks = [];
+  var lbOut = document.getElementById("lb-out");
+  var lbTitle = document.getElementById("lb-title");
+
+  function lbInfo(b) {
+    return "Title: " + b.title + "\nAuthor: " + b.author + "\nAvailable: " + (b.available ? "Yes" : "No");
+  }
+  function lbRender(msg) {
+    var teks = lbBooks.map(lbInfo).join("\n");
+    lbOut.textContent = (msg ? msg + "\n\n" : "") + teks;
+    lbOut.scrollTop = 0;
+  }
+  function lbFind(t) {
+    var q = t.trim().toLowerCase();
+    for (var i = 0; i < lbBooks.length; i++) {
+      if (lbBooks[i].title.toLowerCase() === q) { return lbBooks[i]; }
+    }
+    return null;
+  }
+  function lbReset() {
+    lbBooks = LB_INIT.map(function (b) { return { title: b[0], author: b[1], available: true }; });
+    lbTitle.value = "";
+    lbRender("");
+  }
+  function lbAct(kind) {
+    var t = lbTitle.value.trim();
+    if (!t) { lbRender("Ketik judul buku dulu."); return; }
+    var b = lbFind(t);
+    if (!b) { lbRender('get_book_by_title("' + t + '") -> None'); return; }
+    if (kind === "checkout") {
+      var ok = b.available;
+      if (ok) { b.available = false; }
+      lbRender('checkout("' + b.title + '") -> ' + (ok ? "True" : "False"));
+    } else {
+      b.available = true;
+      lbRender('return_book("' + b.title + '")');
+    }
+  }
+  document.getElementById("lb-checkout").addEventListener("click", function () { lbAct("checkout"); });
+  document.getElementById("lb-return").addEventListener("click", function () { lbAct("return"); });
+  document.getElementById("lb-reset").addEventListener("click", lbReset);
+  lbTitle.addEventListener("keydown", function (e) { if (e.key === "Enter") { lbAct("checkout"); } });
+  lbReset();
+
+  /* ===== Demo: Sistem Pemesanan Makanan ===== */
   var FOOD = {
     Italian: ["Pasta Bolognase", "Papperoni pizza", "Margherita pizza", "Lasagna"],
     Indian: ["Curry", "Chutney", "Samosa", "Naan"]
@@ -846,7 +1066,7 @@ print("We are out of cards")</pre>
   });
   fShowMenu();
 
-  /* ===== Demo 2: To-Do List ===== */
+  /* ===== Demo: To-Do List ===== */
   var todo = [];
   var tIn = document.getElementById("t-in");
   var tOut = document.getElementById("t-out");
@@ -879,7 +1099,7 @@ print("We are out of cards")</pre>
   });
   tRender();
 
-  /* ===== Demo 3: Batu Gunting Kertas ===== */
+  /* ===== Demo: Batu Gunting Kertas ===== */
   var RPS = ["rock", "paper", "scissors"];
   var pw = 0, cw = 0;
   var rOut = document.getElementById("r-out");
@@ -919,7 +1139,7 @@ print("We are out of cards")</pre>
   document.getElementById("r-reset").addEventListener("click", rStart);
   rStart();
 
-  /* ===== Demo 4: Kalkulator Power Attack Senjata ===== */
+  /* ===== Demo: Kalkulator Power Attack Senjata ===== */
   var WEAPONS = [["Sword", 5], ["Axe", 7], ["Wand", 4]];
   var wRows = document.getElementById("w-rows");
   var wOut = document.getElementById("w-out");
@@ -969,7 +1189,7 @@ print("We are out of cards")</pre>
   });
   wRender();
 
-  /* ===== Demo 5: Menggambar Kartu Remi ===== */
+  /* ===== Demo: Menggambar Kartu Remi ===== */
   var K_SUITS = ["\u2665", "\u2666", "\u2663", "\u2660"];
   var K_RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
   var kDeck = [];
