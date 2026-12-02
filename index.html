@@ -65,7 +65,7 @@
     .wrow input { width:110px; }
     .term.table { white-space:pre; overflow-x:auto; word-break:normal; }
 
-    /* ===== Kartu proyek dengan modal (EDA Amazon) ===== */
+    /* ===== Kartu proyek dengan modal (EDA Amazon, Excel) ===== */
     .mbtn { background:transparent; color:var(--accent); border:1px solid var(--accent); border-radius:8px; padding:6px 12px; font-weight:600; font-size:13px; cursor:pointer; }
     .mbtn:hover, .mbtn:focus-visible { background:var(--accent); color:#04122b; }
 
@@ -78,6 +78,8 @@
     .modal-body { padding:14px; overflow-y:auto; -webkit-overflow-scrolling:touch; }
     .modal-body p { margin:0 0 10px; font-size:15px; }
     .modal-body code { background:#0a0e14; border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:12.5px; font-family:ui-monospace,Menlo,Consolas,monospace; }
+    .modal-body ol { margin:0; padding-left:20px; font-size:14.5px; }
+    .modal-body li { margin-bottom:6px; }
     .nb-link { display:inline-block; background:var(--accent); color:#04122b; text-decoration:none; font-weight:600; font-size:14px; border-radius:8px; padding:8px 14px; }
 
     .eda-fig { margin:0 0 18px; }
@@ -870,8 +872,57 @@ print("We are out of cards")</pre>
         <img class="logo" src="IMG_7962.jpeg" alt="Excel" loading="lazy">
         <h2>Excel</h2>
       </div>
-      <!-- Isi proyek Excel di sini nanti -->
-      <div class="card empty">Segera hadir</div>
+
+      <!-- Proyek Excel: Analisis Data Toko Roti -->
+      <div class="card">
+        <h3>Analisis Data Toko Roti (Bakery Case Study)</h3>
+        <p>Studi kasus analisis dataset toko roti Prancis (sekitar 3.000 baris data penjualan) memakai Excel. Hasilnya divisualisasikan dalam 4 chart berdasarkan jumlah penjualan (quantity).</p>
+        <div class="badges">
+          <span class="badge">Excel</span><span class="badge">Data Visualization</span><span class="badge">Chart</span><span class="badge">Case Study</span>
+        </div>
+        <div class="actions">
+          <button class="mbtn" type="button" data-modal="tpl-xl-file" data-label="File Excel">File Excel</button>
+          <button class="mbtn" type="button" data-modal="tpl-xl-hasil" data-label="Hasil">Hasil</button>
+          <button class="mbtn" type="button" data-modal="tpl-xl-logika" data-label="Penjelasan Logika">Penjelasan Logika</button>
+        </div>
+
+        <!-- Isi modal: File Excel -->
+        <template id="tpl-xl-file">
+          <p>File Excel lengkap dengan data dan analisisnya bisa diunduh di sini:</p>
+          <a class="nb-link" href="Bakery_Case_Study_Analysis.xlsx" download>Unduh File Excel (.xlsx)</a>
+        </template>
+
+        <!-- Isi modal: Hasil -->
+        <template id="tpl-xl-hasil">
+          <p class="modal-hint">Ketuk gambar untuk membukanya dalam ukuran penuh.</p>
+          <figure class="eda-fig">
+            <a href="IMG_8337.jpeg" target="_blank" rel="noopener"><img class="eda-img" src="IMG_8337.jpeg" alt="Chart 1 analisis penjualan toko roti" loading="lazy"></a>
+            <figcaption>Chart 1</figcaption>
+          </figure>
+          <figure class="eda-fig">
+            <a href="IMG_8338.jpeg" target="_blank" rel="noopener"><img class="eda-img" src="IMG_8338.jpeg" alt="Chart 2 analisis penjualan toko roti" loading="lazy"></a>
+            <figcaption>Chart 2</figcaption>
+          </figure>
+          <figure class="eda-fig">
+            <a href="IMG_8342.jpeg" target="_blank" rel="noopener"><img class="eda-img" src="IMG_8342.jpeg" alt="Chart 3 analisis penjualan toko roti" loading="lazy"></a>
+            <figcaption>Chart 3</figcaption>
+          </figure>
+          <figure class="eda-fig">
+            <a href="IMG_8340.jpeg" target="_blank" rel="noopener"><img class="eda-img" src="IMG_8340.jpeg" alt="Chart 4 analisis penjualan toko roti" loading="lazy"></a>
+            <figcaption>Chart 4</figcaption>
+          </figure>
+        </template>
+
+        <!-- Isi modal: Penjelasan Logika -->
+        <template id="tpl-xl-logika">
+          <ol>
+            <li><b>Tujuan:</b> melihat pola penjualan toko roti berdasarkan jumlah produk yang terjual (quantity).</li>
+            <li><b>Data:</b> dataset transaksi toko roti Prancis, sekitar 3.000 baris.</li>
+            <li><b>Cara kerja:</b> data dirapikan di Excel, lalu dibuat 4 chart yang meringkas quantity penjualan dari sudut pandang yang berbeda.</li>
+            <li><b>Temuan:</b> ISI_TEMUAN_DARI_CHART_DI_SINI</li>
+          </ol>
+        </template>
+      </div>
     </div>
   </section>
 
